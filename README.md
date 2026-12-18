@@ -31,24 +31,18 @@ The code uses a model–view–controller-inspired organisation to separate the 
 
 Requires GCC, `pkg-config`, GTK 3 development libraries and a graphical desktop session.
 
-The existing makefile references source files in the repository root, whereas they are stored under `src/`. The application also expects `vue.css` and its images in its runtime working directory. The following manual build is a proposed workaround that leaves the source files untouched:
+From the repository root:
 
 ```bash
-run_dir="$(mktemp -d)"
-cp css/vue.css media/*.png "$run_dir/"
-
-gcc -std=c11 -Wall -o "$run_dir/mastermind_game" \
-    src/main.c src/vue.c src/mastermind.c \
-    src/combinaison.c src/stat-essai.c \
-    $(pkg-config --cflags --libs gtk+-3.0)
-
-(cd "$run_dir" && ./mastermind_game)
+make          # Compile and launch the game
+make compile  # Compile and prepare assets without launching
+make clean    # Remove generated build/mastermind files
 ```
 
-`src/main.c` includes the controller implementation directly, so `src/controleur.c` is not compiled separately in this command.
+The Makefile builds the C sources from `src/`, copies the stylesheet and images into `build/mastermind/`, and launches the binary from that directory so the existing relative runtime paths resolve. `src/main.c` includes the controller implementation directly, so `src/controleur.c` is tracked as a dependency but not compiled separately.
 
 ### Validation
 
 The C game-logic modules were compiled and checked locally for ordered and unordered colour matching, a winning guess and a loss after twelve attempts. All these checks passed.
 
-The full GTK interface was not built or run in the review environment because the GTK 3 development libraries were unavailable. The build-path and asset-path issues in the existing layout have been documented rather than fixed.
+The full GTK interface was not built or run in the review environment because the GTK 3 development libraries were unavailable. The updated Makefile's compile, asset-copy and launch commands were checked with a dry run. The actual graphical build and runtime still need verification on a system with GTK 3 installed.
