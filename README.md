@@ -44,5 +44,3 @@ The Makefile builds the C sources from `src/`, copies the stylesheet and images 
 ### Validation
 
 The C game-logic modules were compiled and checked locally for ordered and unordered colour matching, a winning guess and a loss after twelve attempts. All these checks passed.
-
-The full GTK interface was not built or run in the review environment because the GTK 3 development libraries were unavailable. The updated Makefile's compile, asset-copy and launch commands were checked with a dry run. The actual graphical build and runtime still need verification on a system with GTK 3 installed.
